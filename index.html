@@ -7,229 +7,242 @@
 <title>VOIDEX TOOLS</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    font-family: Tahoma, sans-serif;
+*{box-sizing:border-box;font-family:Tahoma,sans-serif}
+
+:root{
+ --bg:#080e1e;
+ --card:#101b30;
+ --text:#edf4ff;
+ --muted:#9aacc7;
+ --blue:#3987ff;
+ --border:#233d61;
 }
 
-:root {
-    --bg: #080e1e;
-    --card: #101b30;
-    --text: #edf4ff;
-    --muted: #9aacc7;
-    --blue: #3987ff;
-    --border: #233d61;
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ transition:.3s;
 }
 
-body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    transition: background .3s, color .3s;
+header,main{
+ max-width:1150px;
+ margin:auto;
+ padding:24px;
 }
 
-header {
-    max-width: 1150px;
-    margin: auto;
-    padding: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
 
-.logo {
-    color: var(--blue);
-    font-size: 23px;
-    font-weight: bold;
-    letter-spacing: 1px;
+.logo{
+ color:var(--blue);
+ font-size:23px;
+ font-weight:bold;
 }
 
-main {
-    max-width: 1150px;
-    margin: auto;
-    padding: 25px;
+.hero{padding:40px 0}
+
+.hero h1{
+ font-size:clamp(38px,7vw,70px);
+ line-height:1.5;
+ margin:20px 0;
 }
 
-.hero {
-    padding: 40px 0;
+.hero h1 span{color:var(--blue)}
+
+p{color:var(--muted);line-height:2}
+
+input,textarea,select{
+ width:100%;
+ padding:14px;
+ margin:7px 0;
+ background:#101d35;
+ color:white;
+ border:1px solid #29466b;
+ border-radius:12px;
+ outline:none;
 }
 
-.hero h1 {
-    font-size: clamp(38px, 7vw, 70px);
-    line-height: 1.5;
-    margin: 20px 0;
+input:focus,textarea:focus,select:focus{
+ border-color:var(--blue);
+ box-shadow:0 0 0 3px #3987ff22;
 }
 
-.hero h1 span {
-    color: var(--blue);
+textarea{min-height:110px;resize:vertical}
+
+/* =====================================
+   VOIDEX 3D LOCAL PRESSURE BUTTON SYSTEM
+===================================== */
+
+button{
+ --mx:50%;
+ --my:50%;
+
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+
+ padding:14px 20px;
+ border-radius:13px;
+ border:1px solid #32639b;
+
+ color:white;
+ font-size:14px;
+ cursor:pointer;
+
+ background:linear-gradient(145deg,#2163a8,#154273);
+
+ box-shadow:
+ 0 7px 0 #0b2c50,
+ 0 11px 20px #0005,
+ inset 0 1px 0 #8bc3ff35;
+
+ transition:
+ box-shadow .2s ease,
+ background .2s ease;
 }
 
-p {
-    color: var(--muted);
-    line-height: 2;
+/* سطح فرورونده متحرک */
+
+button::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+ border-radius:inherit;
+
+ background:
+ radial-gradient(
+  ellipse 65px 48px at var(--mx) var(--my),
+  rgba(1,7,18,.78) 0%,
+  rgba(3,15,32,.60) 27%,
+  rgba(70,151,235,.34) 47%,
+  rgba(2,12,27,.20) 62%,
+  transparent 80%
+ );
+
+ opacity:0;
+ transition:opacity .14s ease;
 }
 
-.search {
-    width: 100%;
-    margin: 15px 0;
+/* انعکاس نور روی لبه فرورفتگی */
+
+button::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+ border-radius:inherit;
+
+ background:
+ radial-gradient(
+  ellipse 36px 24px
+  at calc(var(--mx) - 9px) calc(var(--my) - 9px),
+  rgba(160,210,255,.25),
+  transparent 75%
+ );
+
+ opacity:0;
+ transition:opacity .14s ease;
 }
 
-input, textarea, select {
-    width: 100%;
-    padding: 14px;
-    background: #101d35;
-    color: white;
-    border: 1px solid #29466b;
-    border-radius: 12px;
-    outline: none;
-    margin: 7px 0;
-    transition: .2s;
+/* محتویات دکمه روی افکت قرار بگیرند */
+
+button .button-content{
+ position:relative;
+ z-index:2;
+ pointer-events:none;
 }
 
-input:focus, textarea:focus, select:focus {
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px #3987ff22;
+button:hover::before,
+button:hover::after{
+ opacity:1;
 }
 
-textarea {
-    min-height: 110px;
-    resize: vertical;
+button:active::before{
+ opacity:1;
+ background:
+ radial-gradient(
+  ellipse 72px 53px at var(--mx) var(--my),
+  rgba(0,5,15,.90) 0%,
+  rgba(2,12,26,.68) 35%,
+  rgba(75,150,230,.28) 58%,
+  transparent 82%
+ );
 }
 
-/* =================================
-   VOIDEX PRESSED BUTTON ANIMATION
-================================= */
-
-button {
-    border: 1px solid #32639b;
-    border-radius: 13px;
-    padding: 13px 20px;
-    background: linear-gradient(145deg, #2163a8, #154273);
-    color: white;
-    font-size: 14px;
-    cursor: pointer;
-
-    box-shadow:
-        5px 5px 12px #040914,
-        -3px -3px 8px #1b2c49;
-
-    transition:
-        transform .18s ease,
-        box-shadow .18s ease,
-        background .18s ease,
-        border-color .18s ease;
+button:focus-visible{
+ outline:2px solid #7bb7ff;
+ outline-offset:4px;
 }
 
-/* فرو رفتن دکمه هنگام رفتن موس روی آن */
-button:hover {
-    transform: translateY(3px);
+/* ===================================== */
 
-    background: #102744;
-    border-color: #3987ff;
-
-    box-shadow:
-        inset 5px 5px 10px #050b17,
-        inset -3px -3px 8px #254c78;
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ gap:18px;
+ margin-top:30px;
 }
 
-/* فشار بیشتر هنگام کلیک */
-button:active {
-    transform: translateY(5px) scale(.97);
-
-    box-shadow:
-        inset 6px 6px 12px #040914,
-        inset -2px -2px 5px #254c78;
+.card{
+ background:var(--card);
+ border:1px solid var(--border);
+ padding:22px;
+ border-radius:20px;
+ box-shadow:0 10px 25px #0002;
+ transition:.25s;
 }
 
-/* دسترسی با کیبورد */
-button:focus-visible {
-    outline: 2px solid #7bb7ff;
-    outline-offset: 4px;
+.card:hover{
+ transform:translateY(-4px);
+ border-color:var(--blue);
 }
 
-/* ================================= */
+.card h3{margin-top:0}
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 18px;
-    margin-top: 30px;
+.card button{margin:5px 2px}
+
+.out{
+ min-height:25px;
+ margin:12px 0;
+ color:#82baff;
+ overflow-wrap:anywhere;
+ white-space:pre-wrap;
 }
 
-.card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 22px;
-    border-radius: 20px;
-    transition: transform .25s, border-color .25s;
-    box-shadow: 0 10px 25px #0002;
+#swatch{
+ height:80px;
+ background:#3987ff;
+ border-radius:12px;
+ margin:12px 0;
 }
 
-.card:hover {
-    transform: translateY(-4px);
-    border-color: var(--blue);
+footer{
+ text-align:center;
+ color:var(--muted);
+ padding:35px;
+ margin-top:50px;
+ border-top:1px solid var(--border);
 }
 
-.card h3 {
-    margin-top: 0;
-    font-size: 18px;
+[hidden]{display:none!important}
+
+@media(max-width:600px){
+ header,main{padding:17px}
+ .hero{padding:20px 0}
+ .card{padding:18px}
 }
 
-.card button {
-    margin: 5px 2px;
-}
+/* کاهش حرکت برای تنظیمات دسترس‌پذیری */
 
-.out {
-    min-height: 25px;
-    margin: 12px 0;
-    color: #82baff;
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
-}
-
-#swatch {
-    height: 80px;
-    background: #3987ff;
-    border-radius: 12px;
-    margin: 12px 0;
-    transition: background .3s;
-}
-
-footer {
-    text-align: center;
-    color: var(--muted);
-    padding: 35px;
-    border-top: 1px solid var(--border);
-    margin-top: 50px;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-@media (max-width: 600px) {
-    main {
-        padding: 17px;
-    }
-
-    .hero {
-        padding: 20px 0;
-    }
-
-    .card {
-        padding: 18px;
-    }
-
-    button {
-        padding: 12px 15px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-    }
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition-duration:.01ms!important}
 }
 </style>
 </head>
@@ -237,501 +250,388 @@ footer {
 <body>
 
 <header>
-    <div class="logo">◈ VOIDEX TOOLS</div>
-    <button onclick="toggleTheme()">◐ تغییر تم</button>
+ <div class="logo">◈ VOIDEX TOOLS</div>
+ <button onclick="toggleTheme()">◐ تغییر تم</button>
 </header>
 
 <main>
 
-    <section class="hero">
-        <p>مرکز ابزارهای آنلاین و رایگان</p>
+<section class="hero">
+ <p>مرکز ابزارهای آنلاین و رایگان</p>
+ <h1>همه ابزارها،<br><span>در یک مکان.</span></h1>
+ <p>ابزار مورد نیازت را انتخاب کن و مستقیماً در مرورگر استفاده کن.</p>
+</section>
 
-        <h1>
-            همه ابزارها،<br>
-            <span>در یک مکان.</span>
-        </h1>
+<input id="search" placeholder="🔎 جستجوی ابزارها..." oninput="filterTools()">
 
-        <p>
-            ابزار مورد نیازت را انتخاب کن و مستقیماً
-            در مرورگر از آن استفاده کن.
-        </p>
-    </section>
+<div class="grid">
 
-    <input
-        class="search"
-        id="search"
-        placeholder="🔎 جستجوی ابزارها..."
-        oninput="filterTools()"
-    >
+<section class="card" data-name="شمارش متن کلمه نویسه">
+ <h3>📝 شمارش متن</h3>
+ <textarea id="txt" placeholder="متن را وارد کنید..." oninput="countText()"></textarea>
+ <div class="out" id="counts">۰ کلمه</div>
+</section>
 
-    <div class="grid" id="tools">
+<section class="card" data-name="ساخت رمز تصادفی">
+ <h3>🔐 ساخت رمز تصادفی</h3>
+ <input id="len" type="number" min="8" max="64" value="16">
+ <button onclick="generatePassword()">ساخت رمز</button>
+ <div class="out" id="pass"></div>
+ <button onclick="copyText('pass')">کپی رمز</button>
+</section>
 
-        <!-- شمارش متن -->
-        <section class="card" data-name="شمارش متن کلمه نویسه">
-            <h3>📝 شمارش متن</h3>
+<section class="card" data-name="تبدیل حروف انگلیسی">
+ <h3>🔤 تبدیل حروف</h3>
+ <textarea id="caseText" placeholder="English text..."></textarea>
+ <button onclick="changeCase(true)">حروف بزرگ</button>
+ <button onclick="changeCase(false)">حروف کوچک</button>
+</section>
 
-            <textarea id="txt"
-                placeholder="متن خود را وارد کنید..."
-                oninput="countText()"></textarea>
+<section class="card" data-name="رنگ تصادفی HEX">
+ <h3>🎨 تولید رنگ</h3>
+ <div id="swatch"></div>
+ <div class="out" id="hex">#3987FF</div>
+ <button onclick="generateColor()">رنگ جدید</button>
+ <button onclick="copyText('hex')">کپی کد رنگ</button>
+</section>
 
-            <div class="out" id="counts">
-                ۰ کلمه
-            </div>
-        </section>
+<section class="card" data-name="تبدیل واحد طول">
+ <h3>📏 تبدیل واحد طول</h3>
+ <input id="num" type="number" value="1" oninput="convertUnit()">
+ <select id="from" onchange="convertUnit()"></select>
+ <select id="to" onchange="convertUnit()"></select>
+ <div class="out" id="result"></div>
+</section>
 
-        <!-- ساخت رمز -->
-        <section class="card" data-name="ساخت رمز تصادفی امنیتی">
-            <h3>🔐 ساخت رمز تصادفی</h3>
+<section class="card" data-name="کرنومتر زمان">
+ <h3>⏱ کرنومتر</h3>
+ <h2 id="clock">00:00.0</h2>
+ <button onclick="startClock()">شروع / توقف</button>
+ <button onclick="resetClock()">بازنشانی</button>
+</section>
 
-            <input id="len"
-                type="number"
-                min="8"
-                max="64"
-                value="16"
-                placeholder="طول رمز">
+<section class="card" data-name="یادداشت سریع">
+ <h3>📌 یادداشت سریع</h3>
+ <textarea id="note" placeholder="یادداشت شما..."></textarea>
+ <button onclick="saveNote()">ذخیره</button>
+ <button onclick="clearNote()">پاک کردن</button>
+</section>
 
-            <button onclick="generatePassword()">
-                ساخت رمز
-            </button>
+<section class="card" data-name="تبدیل تصویر PNG">
+ <h3>🖼 تبدیل تصویر به PNG</h3>
+ <input type="file" accept="image/*" onchange="convertImage(this)">
+ <div class="out" id="imgstatus"></div>
+ <a id="download" style="color:#70b4ff" download="voidex.png"></a>
+</section>
 
-            <div class="out" id="pass"></div>
+<section class="card" data-name="ماشین حساب">
+ <h3>🧮 ماشین حساب</h3>
+ <input id="a" type="number" placeholder="عدد اول">
+ <select id="op">
+  <option value="+">جمع +</option>
+  <option value="-">تفریق -</option>
+  <option value="*">ضرب ×</option>
+  <option value="/">تقسیم ÷</option>
+ </select>
+ <input id="b" type="number" placeholder="عدد دوم">
+ <button onclick="calculate()">محاسبه</button>
+ <div class="out" id="answer"></div>
+</section>
 
-            <button onclick="copyText('pass')">
-                کپی رمز
-            </button>
-        </section>
-
-        <!-- تبدیل حروف -->
-        <section class="card" data-name="تبدیل حروف انگلیسی بزرگ کوچک">
-            <h3>🔤 تبدیل حروف انگلیسی</h3>
-
-            <textarea id="caseText"
-                placeholder="English text..."></textarea>
-
-            <button onclick="changeCase(true)">
-                حروف بزرگ
-            </button>
-
-            <button onclick="changeCase(false)">
-                حروف کوچک
-            </button>
-        </section>
-
-        <!-- تولید رنگ -->
-        <section class="card" data-name="تولید رنگ کد رنگ HEX">
-            <h3>🎨 تولید رنگ تصادفی</h3>
-
-            <div id="swatch"></div>
-
-            <div class="out" id="hex">#3987FF</div>
-
-            <button onclick="generateColor()">
-                رنگ جدید
-            </button>
-
-            <button onclick="copyText('hex')">
-                کپی کد رنگ
-            </button>
-        </section>
-
-        <!-- تبدیل واحد -->
-        <section class="card" data-name="تبدیل واحد طول متر کیلومتر">
-            <h3>📏 تبدیل واحد طول</h3>
-
-            <input id="num"
-                type="number"
-                value="1"
-                oninput="convertUnit()">
-
-            <select id="from" onchange="convertUnit()"></select>
-
-            <select id="to" onchange="convertUnit()"></select>
-
-            <div class="out" id="result"></div>
-        </section>
-
-        <!-- کرنومتر -->
-        <section class="card" data-name="کرنومتر زمان سنج تایمر">
-            <h3>⏱ کرنومتر</h3>
-
-            <h2 id="clock">00:00.0</h2>
-
-            <button onclick="startClock()">
-                شروع / توقف
-            </button>
-
-            <button onclick="resetClock()">
-                بازنشانی
-            </button>
-        </section>
-
-        <!-- یادداشت -->
-        <section class="card" data-name="یادداشت ذخیره متن">
-            <h3>📌 یادداشت سریع</h3>
-
-            <textarea id="note"
-                placeholder="یادداشت خود را بنویسید..."></textarea>
-
-            <button onclick="saveNote()">
-                ذخیره یادداشت
-            </button>
-
-            <button onclick="clearNote()">
-                پاک کردن
-            </button>
-        </section>
-
-        <!-- تبدیل عکس -->
-        <section class="card" data-name="تبدیل عکس تصویر PNG">
-            <h3>🖼 تبدیل تصویر به PNG</h3>
-
-            <input type="file"
-                accept="image/*"
-                onchange="convertImage(this)">
-
-            <div class="out" id="imgstatus"></div>
-
-            <a id="download"
-                style="color:#70b4ff"
-                download="voidex.png"></a>
-        </section>
-
-        <!-- ماشین حساب -->
-        <section class="card" data-name="ماشین حساب محاسبه">
-            <h3>🧮 ماشین حساب</h3>
-
-            <input id="a"
-                type="number"
-                placeholder="عدد اول">
-
-            <select id="op">
-                <option value="+">جمع +</option>
-                <option value="-">تفریق -</option>
-                <option value="*">ضرب ×</option>
-                <option value="/">تقسیم ÷</option>
-            </select>
-
-            <input id="b"
-                type="number"
-                placeholder="عدد دوم">
-
-            <button onclick="calculate()">
-                محاسبه
-            </button>
-
-            <div class="out" id="answer"></div>
-        </section>
-
-    </div>
-
+</div>
 </main>
 
 <footer>
-    <b>◈ VOIDEX TOOLS</b>
-    <p>ابزارهای کاربردی، رایگان و آنلاین</p>
-    <p>© 2026 VOIDEX</p>
+ <b>◈ VOIDEX TOOLS</b>
+ <p>ابزارهای کاربردی، رایگان و آنلاین</p>
+ <p>© 2026 VOIDEX</p>
 </footer>
 
 <script>
 
-const $ = id => document.getElementById(id);
+/* آماده‌سازی دکمه‌های سه‌بعدی */
 
-/* جستجوی ابزارها */
+document.querySelectorAll('button').forEach(button=>{
+ const content=document.createElement('span');
+ content.className='button-content';
 
-function filterTools() {
-    const query = $('search').value.trim().toLowerCase();
+ while(button.firstChild){
+  content.appendChild(button.firstChild);
+ }
 
-    document.querySelectorAll('.card').forEach(card => {
-        card.hidden = !card.dataset.name.toLowerCase().includes(query);
-    });
+ button.appendChild(content);
+
+ button.addEventListener('pointermove',event=>{
+  const rect=button.getBoundingClientRect();
+
+  const x=((event.clientX-rect.left)/rect.width)*100;
+  const y=((event.clientY-rect.top)/rect.height)*100;
+
+  button.style.setProperty('--mx',x+'%');
+  button.style.setProperty('--my',y+'%');
+ });
+
+ button.addEventListener('pointerleave',()=>{
+  button.style.setProperty('--mx','50%');
+  button.style.setProperty('--my','50%');
+ });
+});
+
+/* جستجو */
+
+const $=id=>document.getElementById(id);
+
+function filterTools(){
+ const q=$('search').value.trim().toLowerCase();
+
+ document.querySelectorAll('.card').forEach(card=>{
+  card.hidden=!card.dataset.name.toLowerCase().includes(q);
+ });
 }
 
 /* شمارش متن */
 
-function countText() {
-    const text = $('txt').value.trim();
+function countText(){
+ const text=$('txt').value.trim();
 
-    const words = text ? text.split(/\s+/).length : 0;
-
-    $('counts').textContent =
-        words + ' کلمه | ' +
-        $('txt').value.length + ' نویسه';
+ $('counts').textContent=
+ (text?text.split(/\s+/).length:0)+' کلمه | '+
+ $('txt').value.length+' نویسه';
 }
 
 /* ساخت رمز */
 
-function generatePassword() {
-    const chars =
-        'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*';
+function generatePassword(){
+ const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*';
+ const length=Math.max(8,Math.min(64,Number($('len').value)||16));
 
-    const length = Math.max(
-        8,
-        Math.min(64, Number($('len').value) || 16)
-    );
+ const random=new Uint32Array(length);
+ crypto.getRandomValues(random);
 
-    const random = new Uint32Array(length);
-
-    crypto.getRandomValues(random);
-
-    const password = Array.from(
-        random,
-        n => chars[n % chars.length]
-    ).join('');
-
-    $('pass').textContent = password;
+ $('pass').textContent=Array.from(random,n=>chars[n%chars.length]).join('');
 }
 
 /* کپی */
 
-function copyText(id) {
-    const text = $(id).textContent.trim();
+function copyText(id){
+ const text=$(id).textContent.trim();
 
-    if (!text) {
-        alert('چیزی برای کپی وجود ندارد!');
-        return;
-    }
+ if(!text){
+  alert('چیزی برای کپی وجود ندارد!');
+  return;
+ }
 
-    if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text)
-            .then(() => alert('کپی شد!'))
-            .catch(() => alert('کپی انجام نشد.'));
-    } else {
-        alert('قابلیت کپی در این محیط در دسترس نیست.');
-    }
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text)
+   .then(()=>alert('کپی شد!'))
+   .catch(()=>alert('کپی انجام نشد.'));
+ }else{
+  alert('قابلیت کپی در این محیط در دسترس نیست.');
+ }
 }
 
 /* تبدیل حروف */
 
-function changeCase(upper) {
-    const input = $('caseText');
+function changeCase(upper){
+ const input=$('caseText');
 
-    input.value = upper
-        ? input.value.toUpperCase()
-        : input.value.toLowerCase();
+ input.value=upper
+  ?input.value.toUpperCase()
+  :input.value.toLowerCase();
 }
 
-/* رنگ تصادفی */
+/* تولید رنگ */
 
-function generateColor() {
-    const values = new Uint8Array(3);
+function generateColor(){
+ const values=new Uint8Array(3);
+ crypto.getRandomValues(values);
 
-    crypto.getRandomValues(values);
+ const color='#'+Array.from(values,n=>
+  n.toString(16).padStart(2,'0')
+ ).join('').toUpperCase();
 
-    const color = '#' +
-        Array.from(values, n =>
-            n.toString(16).padStart(2, '0')
-        ).join('').toUpperCase();
-
-    $('hex').textContent = color;
-    $('swatch').style.background = color;
+ $('hex').textContent=color;
+ $('swatch').style.background=color;
 }
 
 /* تبدیل واحد */
 
-const units = {
-    'متر': 1,
-    'کیلومتر': 1000,
-    'سانتی‌متر': 0.01,
-    'میلی‌متر': 0.001,
-    'مایل': 1609.344
+const units={
+ 'متر':1,
+ 'کیلومتر':1000,
+ 'سانتی‌متر':.01,
+ 'میلی‌متر':.001,
+ 'مایل':1609.344
 };
 
-Object.keys(units).forEach(unit => {
-    $('from').add(new Option(unit, unit));
-    $('to').add(new Option(unit, unit));
+Object.keys(units).forEach(unit=>{
+ $('from').add(new Option(unit,unit));
+ $('to').add(new Option(unit,unit));
 });
 
-$('to').value = 'کیلومتر';
+$('to').value='کیلومتر';
 
-function convertUnit() {
-    const number = Number($('num').value);
+function convertUnit(){
+ const number=Number($('num').value);
 
-    const result =
-        number * units[$('from').value] /
-        units[$('to').value];
+ const result=
+ number*units[$('from').value]/units[$('to').value];
 
-    $('result').textContent =
-        result.toLocaleString('en-US') +
-        ' ' + $('to').value;
+ $('result').textContent=
+ result.toLocaleString('en-US')+' '+$('to').value;
 }
 
 convertUnit();
 
 /* کرنومتر */
 
-let elapsed = 0;
-let startTime = 0;
-let clockTimer = null;
+let elapsed=0;
+let startTime=0;
+let clockTimer=null;
 
-function drawClock() {
-    const time = elapsed +
-        (clockTimer ? Date.now() - startTime : 0);
+function drawClock(){
+ const time=elapsed+
+ (clockTimer?Date.now()-startTime:0);
 
-    const minutes = Math.floor(time / 60000);
-    const seconds = Math.floor(time / 1000) % 60;
-    const tenths = Math.floor(time / 100) % 10;
+ const minutes=Math.floor(time/60000);
+ const seconds=Math.floor(time/1000)%60;
+ const tenths=Math.floor(time/100)%10;
 
-    $('clock').textContent =
-        String(minutes).padStart(2, '0') + ':' +
-        String(seconds).padStart(2, '0') + '.' +
-        tenths;
+ $('clock').textContent=
+ String(minutes).padStart(2,'0')+':'+
+ String(seconds).padStart(2,'0')+'.'+tenths;
 }
 
-function startClock() {
-    if (clockTimer) {
-        elapsed += Date.now() - startTime;
-        clearInterval(clockTimer);
-        clockTimer = null;
-    } else {
-        startTime = Date.now();
-        clockTimer = setInterval(drawClock, 100);
-    }
+function startClock(){
+ if(clockTimer){
+  elapsed+=Date.now()-startTime;
+  clearInterval(clockTimer);
+  clockTimer=null;
+ }else{
+  startTime=Date.now();
+  clockTimer=setInterval(drawClock,100);
+ }
 
-    drawClock();
+ drawClock();
 }
 
-function resetClock() {
-    if (clockTimer) {
-        clearInterval(clockTimer);
-    }
+function resetClock(){
+ if(clockTimer)clearInterval(clockTimer);
 
-    clockTimer = null;
-    elapsed = 0;
-
-    drawClock();
+ clockTimer=null;
+ elapsed=0;
+ drawClock();
 }
 
 /* یادداشت */
 
-$('note').value =
-    localStorage.getItem('voidex-note') || '';
+$('note').value=localStorage.getItem('voidex-note')||'';
 
-function saveNote() {
-    localStorage.setItem('voidex-note', $('note').value);
-    alert('یادداشت ذخیره شد!');
+function saveNote(){
+ localStorage.setItem('voidex-note',$('note').value);
+ alert('یادداشت ذخیره شد!');
 }
 
-function clearNote() {
-    $('note').value = '';
-    localStorage.removeItem('voidex-note');
+function clearNote(){
+ $('note').value='';
+ localStorage.removeItem('voidex-note');
 }
 
-/* تبدیل تصویر به PNG */
+/* تبدیل تصویر */
 
-let imageUrl = null;
+let imageUrl=null;
 
-function convertImage(input) {
-    const file = input.files[0];
+function convertImage(input){
+ const file=input.files[0];
+ if(!file)return;
 
-    if (!file) return;
+ if(!file.type.startsWith('image/')){
+  $('imgstatus').textContent='فایل تصویر انتخاب کنید.';
+  return;
+ }
 
-    if (!file.type.startsWith('image/')) {
-        $('imgstatus').textContent =
-            'لطفاً یک تصویر انتخاب کنید.';
-        return;
-    }
+ const source=URL.createObjectURL(file);
+ const image=new Image();
 
-    const source = URL.createObjectURL(file);
-    const image = new Image();
+ image.onload=()=>{
+  const canvas=document.createElement('canvas');
 
-    image.onload = () => {
-        const canvas = document.createElement('canvas');
+  canvas.width=image.naturalWidth;
+  canvas.height=image.naturalHeight;
 
-        canvas.width = image.naturalWidth;
-        canvas.height = image.naturalHeight;
+  canvas.getContext('2d').drawImage(image,0,0);
 
-        const context = canvas.getContext('2d');
+  canvas.toBlob(blob=>{
+   URL.revokeObjectURL(source);
 
-        context.drawImage(image, 0, 0);
+   if(!blob){
+    $('imgstatus').textContent='تبدیل ناموفق بود.';
+    return;
+   }
 
-        canvas.toBlob(blob => {
-            URL.revokeObjectURL(source);
+   if(imageUrl)URL.revokeObjectURL(imageUrl);
 
-            if (!blob) {
-                $('imgstatus').textContent =
-                    'تبدیل تصویر ناموفق بود.';
-                return;
-            }
+   imageUrl=URL.createObjectURL(blob);
 
-            if (imageUrl) URL.revokeObjectURL(imageUrl);
+   $('download').href=imageUrl;
+   $('download').textContent='دانلود PNG';
 
-            imageUrl = URL.createObjectURL(blob);
+   $('imgstatus').textContent='تبدیل با موفقیت انجام شد!';
+  },'image/png');
+ };
 
-            $('download').href = imageUrl;
-            $('download').textContent = 'دانلود تصویر PNG';
+ image.onerror=()=>{
+  URL.revokeObjectURL(source);
+  $('imgstatus').textContent='خواندن تصویر ناموفق بود.';
+ };
 
-            $('imgstatus').textContent =
-                'تصویر با موفقیت تبدیل شد!';
-        }, 'image/png');
-    };
-
-    image.onerror = () => {
-        URL.revokeObjectURL(source);
-
-        $('imgstatus').textContent =
-            'خواندن تصویر ناموفق بود.';
-    };
-
-    image.src = source;
+ image.src=source;
 }
 
 /* ماشین حساب */
 
-function calculate() {
-    const a = Number($('a').value);
-    const b = Number($('b').value);
-    const operation = $('op').value;
+function calculate(){
+ const a=$('a').value;
+ const b=$('b').value;
+ const operation=$('op').value;
 
-    if ($('a').value === '' || $('b').value === '') {
-        $('answer').textContent = 'هر دو عدد را وارد کنید.';
-        return;
-    }
+ if(a===''||b===''){
+  $('answer').textContent='هر دو عدد را وارد کنید.';
+  return;
+ }
 
-    let result;
+ const x=Number(a);
+ const y=Number(b);
 
-    switch (operation) {
-        case '+':
-            result = a + b;
-            break;
+ let result;
 
-        case '-':
-            result = a - b;
-            break;
+ switch(operation){
+  case '+':result=x+y;break;
+  case '-':result=x-y;break;
+  case '*':result=x*y;break;
+  case '/':
+   if(y===0){
+    $('answer').textContent='تقسیم بر صفر امکان‌پذیر نیست.';
+    return;
+   }
+   result=x/y;
+   break;
+ }
 
-        case '*':
-            result = a * b;
-            break;
-
-        case '/':
-            if (b === 0) {
-                $('answer').textContent =
-                    'تقسیم بر صفر امکان‌پذیر نیست.';
-                return;
-            }
-
-            result = a / b;
-            break;
-    }
-
-    $('answer').textContent =
-        'نتیجه: ' + result;
+ $('answer').textContent='نتیجه: '+result;
 }
 
 /* تغییر تم */
 
-function toggleTheme() {
-    document.body.classList.toggle('light');
+function toggleTheme(){
+ document.body.classList.toggle('light');
 
-    const light = document.body.classList.contains('light');
+ const light=document.body.classList.contains('light');
 
-    document.body.style.background =
-        light ? '#eff4ff' : '#080e1e';
-
-    document.body.style.color =
-        light ? '#080e1e' : '#edf4ff';
+ document.body.style.background=light?'#eff4ff':'#080e1e';
+ document.body.style.color=light?'#080e1e':'#edf4ff';
 }
 
 </script>
-
 </body>
 </html>
